@@ -1,1 +1,45 @@
-/* You can add global styles to this file, and also import other style files */
+/* —— Fuente: Roboto ——————————————————————————————— */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* —— Paleta y reset suave ————————————————————— */
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #1f2a37;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --primary: #1a73e8;    /* Google blue */
+  --primary-10: rgba(26,115,232,.10);
+  --shadow: 0 6px 18px rgba(30, 41, 59, .07);
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box; }
+html, body{
+  height: 100%;
+  background: var(--bg);
+}
+body{
+  margin: 0;
+  color: var(--text);
+  font: 400 16px/1.5 'Roboto', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+
+/* utilidades pequeñas */
+.container{ width: min(1100px, 92%); margin: 0 auto; }
+.btn{
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--text);
+  padding: .65rem .95rem; border-radius: 10px; font-weight: 500; cursor: pointer;
+  transition: .18s ease; box-shadow: 0 0 0 0 transparent;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active{ transform: translateY(0); }
+.btn.primary{ background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary:hover{ box-shadow: 0 8px 20px rgba(26,115,232,.25); }
+
+/* foco accesible */
+:focus-visible{
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 10px;
+}

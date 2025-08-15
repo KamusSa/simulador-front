@@ -1,0 +1,60 @@
+<ng-container *ngIf="!loading && Q as quiz; else loadingTpl">
+  <div class="quiz-shell container">
+    <!-- Progreso -->
+    <div class="progress-row">
+      <div class="progress">
+        <div class="bar" [style.width.%]="((idx + 1) / (quiz.total || 1)) * 100"></div>
+      </div>
+      <div class="nums">{{ idx + 1 }} / {{ quiz.total || 0 }}</div>
+    </div>
+
+    <!-- Migas de tema/subtema -->
+    <div class="crumbs" *ngIf="QQ as q">
+      <span class="crumb" *ngIf="q.tema">{{ q.tema }}</span>
+      <span class="sep" *ngIf="q.subtema">›</span>
+      <span class="crumb" *ngIf="q.subtema">{{ q.subtema }}</span>
+      <span class="sep" *ngIf="q.subsubtema">›</span>
+      <span class="crumb muted" *ngIf="q.subsubtema">{{ q.subsubtema }}</span>
+    </div>
+
+    <!-- Enunciado -->
+    <h1 class="question-title">{{ QQ?.pregunta }}</h1>
+
+    <!-- Opciones -->
+    <ul class="answers" *ngIf="QQ?.opciones as ops">
+      <li
+        class="option"
+        *ngFor="let opt of ops; let i = index"
+        (click)="select(i)"
+        [class.selected]="isSelected(i)"
+        tabindex="0"
+        (keyup.enter)="select(i)"
+        (keyup.space)="select(i)"
+      >
+        <div class="letter">{{ char(i) }}</div>
+        <div class="text">{{ opt }}</div>
+        <div class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M20.285 6.709a1 1 0 0 0-1.414-1.418l-9.19 9.218-4.552-4.57a1 1 0 1 0-1.418 1.415l5.26 5.28a1 1 0 0 0 1.416 0l10.88-10.925z"
+            />
+          </svg>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Navegación -->
+    <div class="nav">
+      <button class="btn" [disabled]="!hasPrev()" (click)="prev()">Anterior</button>
+      <button class="btn primary" [disabled]="!hasNext()" (click)="next()">Siguiente</button>
+      <button class="btn success" (click)="finish()">Finalizar</button>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #loadingTpl>
+  <div class="loading">
+    <div class="spinner"></div>
+    <div>Cargando preguntas...</div>
+  </div>
+</ng-template>

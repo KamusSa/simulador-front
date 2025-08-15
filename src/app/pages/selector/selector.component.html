@@ -1,0 +1,46 @@
+<h2>Temas:</h2>
+
+<ng-container *ngIf="catalog$ | async as cat; else loading">
+  <ng-container *ngIf="cat.themes?.length; else empty">
+
+    <div class="theme" *ngFor="let t of cat.themes">
+      <div class="theme-header">
+        <label>
+          <!-- referencia #th para leer checked -->
+          <input #th type="checkbox" (change)="toggleTheme(t.id, th.checked)">
+          <span class="name">{{ t.name }}</span>
+        </label>
+        <a *ngIf="t.pdfUrl" [href]="t.pdfUrl" target="_blank" rel="noopener">PDF</a>
+      </div>
+
+      <div class="subtopic" *ngFor="let s of t.subtopics">
+        <div class="sub-header">
+          <label>
+            <!-- referencia #st -->
+            <input #st type="checkbox" (change)="toggleSubtopic(s.id, st.checked)">
+            <span class="sname">{{ s.name }}</span>
+            <small class="desc" *ngIf="s.description"> · {{ s.description }}</small>
+          </label>
+        </div>
+
+        <div class="units" *ngIf="s.units?.length">
+          <label class="unit" *ngFor="let u of s.units">
+            <!-- referencia #un -->
+            <input #un type="checkbox" (change)="toggleUnit(u.id, un.checked)">
+            <span>{{ u.id }}</span>
+            <small *ngIf="u.count">({{ u.count }})</small>
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</ng-container>
+
+<ng-template #loading>
+  <p>Cargando catálogo…</p>
+</ng-template>
+
+<ng-template #empty>
+  <p>No hay datos para mostrar.</p>
+</ng-template>

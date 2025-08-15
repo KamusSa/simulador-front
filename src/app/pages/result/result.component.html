@@ -1,0 +1,25 @@
+<div class="wrap" *ngIf="R as res; else empty">
+  <div class="card">
+    <div class="score" [class.ok]="res.aprobado" [class.bad]="!res.aprobado">
+      <div class="big">{{ res.score }}%</div>
+      <div class="sub">{{ res.correctas }} / {{ res.total }} correctas</div>
+      <div class="state">{{ res.aprobado ? 'Aprobado' : 'No aprobado' }}</div>
+    </div>
+
+    <h3>Rendimiento por tema</h3>
+    <table class="mini">
+      <thead><tr><th>Tema</th><th>Aciertos</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of res.porTema">
+          <td>{{ t.tema }}</td>
+          <td>{{ t.aciertos }}</td>
+          <td>{{ t.total }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #empty>
+  <div class="wrap"><div class="card">No hay resultado para mostrar.</div></div>
+</ng-template>
